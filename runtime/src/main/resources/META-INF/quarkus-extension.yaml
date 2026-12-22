@@ -1,9 +1,14 @@
 name: Resend
-#description: Do something useful.
+description: "Send emails with the Resend API from Quarkus, with Mailpit-backed Dev Services, Dev UI and native support"
 metadata:
-#  keywords:
-#    - resend
-#  guide: https://docs.quarkiverse.io/quarkus-resend/dev/ # To create and publish this guide, see https://github.com/quarkiverse/quarkiverse/wiki#documenting-your-extension
-#  categories:
-#    - "miscellaneous"
-#  status: "preview"
+  keywords:
+    - resend
+    - email
+    - mail
+    - mailpit
+  guide: https://docs.quarkiverse.io/quarkus-resend/dev/
+  categories:
+    - "miscellaneous"
+  status: "preview"
+  config:
+    - "quarkus.resend."
