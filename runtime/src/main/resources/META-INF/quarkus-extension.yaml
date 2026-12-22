@@ -1,5 +1,5 @@
 name: Resend
-description: "Send emails with the Resend API from Quarkus, with Mailpit-backed Dev Services, Dev UI and native support"
+description: "Send emails from Quarkus using Resend, the email API for developers. See https://resend.com"
 metadata:
   keywords:
     - resend
