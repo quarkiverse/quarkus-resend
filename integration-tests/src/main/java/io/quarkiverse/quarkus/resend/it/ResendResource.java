@@ -17,16 +17,31 @@
 package io.quarkiverse.quarkus.resend.it;
 
 import jakarta.enterprise.context.ApplicationScoped;
-import jakarta.ws.rs.GET;
+import jakarta.inject.Inject;
+import jakarta.ws.rs.POST;
 import jakarta.ws.rs.Path;
+import jakarta.ws.rs.QueryParam;
+
+import com.resend.Resend;
+import com.resend.core.exception.ResendException;
+import com.resend.services.emails.model.CreateEmailOptions;
 
 @Path("/resend")
 @ApplicationScoped
 public class ResendResource {
-    // add some rest methods here
 
-    @GET
-    public String hello() {
-        return "Hello resend";
+    @Inject
+    Resend resend;
+
+    @POST
+    @Path("/emails")
+    public String send(@QueryParam("to") String to) throws ResendException {
+        return resend.emails().send(CreateEmailOptions.builder()
+                .from("Quarkus Resend <onboarding@resend.dev>")
+                .to(to)
+                .subject("Hello from Quarkus Resend")
+                .text("Hello from Quarkus Resend")
+                .build())
+                .getId();
     }
 }

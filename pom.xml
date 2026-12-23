@@ -30,6 +30,7 @@
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
         <quarkus.version>4.0.2.1</quarkus.version>
+        <resend-java.version>4.35.0</resend-java.version>
     </properties>
 
     <dependencyManagement>
@@ -40,6 +41,11 @@
                 <version>${quarkus.version}</version>
                 <type>pom</type>
                 <scope>import</scope>
+            </dependency>
+            <dependency>
+                <groupId>com.resend</groupId>
+                <artifactId>resend-java</artifactId>
+                <version>${resend-java.version}</version>
             </dependency>
         </dependencies>
     </dependencyManagement>

@@ -2,7 +2,7 @@
 
 include::./includes/attributes.adoc[]
 
-TIP: Describe what the extension does here.
+This extension integrates the https://github.com/resend/resend-java[Resend Java SDK] with Quarkus, so you can inject a `Resend` client configured through `quarkus.resend.*` properties.
 
 == Installation
 
@@ -28,4 +28,55 @@ implementation("io.quarkiverse.quarkus-resend:quarkus-resend:{project-version}")
 
 == Usage
 
-TIP: Add a minimal usage example here.
+Set your Resend API key:
+
+[source,properties]
+----
+quarkus.resend.api-key=re_xxxxxxxxx
+----
+
+Then inject the client and use it:
+
+[source,java]
+----
+import com.resend.Resend;
+import com.resend.core.exception.ResendException;
+import com.resend.services.emails.model.CreateEmailOptions;
+
+@ApplicationScoped
+public class Mailer {
+
+    @Inject
+    Resend resend;
+
+    public String sendWelcome(String to) throws ResendException {
+        return resend.emails().send(CreateEmailOptions.builder()
+                .from("Acme <onboarding@resend.dev>")
+                .to(to)
+                .subject("Welcome")
+                .html("<p>Welcome aboard!</p>")
+                .build())
+                .getId();
+    }
+}
+----
+
+The client is an `@ApplicationScoped` bean, created lazily on first use.
+When the application injects `Resend` and `quarkus.resend.api-key` is not set, startup fails with a `ConfigurationException`.
+Applications that don't use the client, or that declare their own `Resend` bean, start without the key.
+When the client is only looked up programmatically, for example through `Instance<Resend>`, the error happens on first use instead.
+
+Properties you don't set keep the SDK defaults.
+See the xref:config-reference.adoc[configuration reference] for the timeout, retry and base URL options.
+
+=== Testing
+
+Because the client is a normal-scoped bean, you can replace it with a Mockito mock in `@QuarkusTest` tests:
+
+[source,java]
+----
+@InjectMock
+Resend resend;
+----
+
+You can also provide your own `Resend` bean; it replaces the one produced by the extension.

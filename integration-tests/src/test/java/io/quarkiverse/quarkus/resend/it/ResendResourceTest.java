@@ -11,11 +11,12 @@ import io.quarkus.test.junit.QuarkusTest;
 public class ResendResourceTest {
 
     @Test
-    public void testHelloEndpoint() {
+    public void sends_email_through_configured_client() {
         given()
-                .when().get("/resend")
+                .queryParam("to", "delivered@resend.dev")
+                .when().post("/resend/emails")
                 .then()
                 .statusCode(200)
-                .body(is("Hello resend"));
+                .body(is("fake-email-id"));
     }
 }
