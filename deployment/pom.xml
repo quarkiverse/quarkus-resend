@@ -16,6 +16,10 @@
             <artifactId>quarkus-arc-deployment</artifactId>
         </dependency>
         <dependency>
+            <groupId>io.quarkus</groupId>
+            <artifactId>quarkus-proxy-registry-deployment</artifactId>
+        </dependency>
+        <dependency>
             <groupId>io.quarkiverse.quarkus-resend</groupId>
             <artifactId>quarkus-resend</artifactId>
             <version>${project.version}</version>
