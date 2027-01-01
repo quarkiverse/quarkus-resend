@@ -13,6 +13,7 @@ import java.util.regex.Pattern;
 
 import jakarta.annotation.Priority;
 import jakarta.enterprise.context.ApplicationScoped;
+import jakarta.enterprise.event.Observes;
 import jakarta.enterprise.inject.Produces;
 import jakarta.enterprise.inject.Reserve;
 import jakarta.inject.Singleton;
@@ -22,11 +23,17 @@ import com.resend.core.net.impl.HttpClient;
 
 import io.quarkus.proxy.ProxyConfiguration;
 import io.quarkus.proxy.ProxyConfigurationRegistry;
+import io.quarkus.runtime.StartupEvent;
 import okhttp3.Credentials;
 import okhttp3.OkHttpClient;
 
 @Singleton
 public class ResendProducer {
+
+    // fail at startup if the proxy name is unknown
+    void validateProxy(@Observes StartupEvent event, ResendConfig config, ProxyConfigurationRegistry registry) {
+        registry.get(config.proxyConfigurationName());
+    }
 
     @Produces
     @ApplicationScoped
