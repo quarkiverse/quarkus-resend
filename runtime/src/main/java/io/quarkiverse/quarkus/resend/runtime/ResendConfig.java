@@ -27,6 +27,14 @@ public interface ResendConfig {
     Optional<String> baseUrl();
 
     /**
+     * The name of the proxy configuration to use, from the Quarkus proxy registry.
+     * <p>
+     * If not set, the default proxy is used, if one is configured.
+     * Set to {@code none} to disable the proxy.
+     */
+    Optional<String> proxyConfigurationName();
+
+    /**
      * The timeout for establishing a connection to the Resend API.
      */
     Optional<Duration> connectTimeout();

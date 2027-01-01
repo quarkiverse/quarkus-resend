@@ -80,3 +80,29 @@ Resend resend;
 ----
 
 You can also provide your own `Resend` bean; it replaces the one produced by the extension.
+
+== Using a proxy
+
+The extension uses the Quarkus
+https://quarkus.io/guides/proxy-registry[proxy registry].
+If a default proxy is configured, the Resend client uses it:
+
+[source,properties]
+----
+quarkus.proxy.host=proxy.example.com
+quarkus.proxy.port=8080
+----
+
+To use a named proxy instead:
+
+[source,properties]
+----
+quarkus.proxy.my-proxy.host=proxy.example.com
+quarkus.proxy.my-proxy.port=8080
+quarkus.proxy.my-proxy.username=user
+quarkus.proxy.my-proxy.password=${PROXY_PASSWORD}
+quarkus.resend.proxy-configuration-name=my-proxy
+----
+
+Set `quarkus.resend.proxy-configuration-name=none` to disable the proxy.
+An unknown proxy name makes the application fail at startup.

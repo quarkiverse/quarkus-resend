@@ -53,6 +53,29 @@ endif::add-copy-button-to-env-var[]
 |string
 |
 
+a| [[quarkus-resend_quarkus-resend-proxy-configuration-name]] [.property-path]##link:#quarkus-resend_quarkus-resend-proxy-configuration-name[`+++quarkus.resend.proxy-configuration-name+++`]##
+ifdef::add-copy-button-to-config-props[]
+config_property_copy_button:+++quarkus.resend.proxy-configuration-name+++[]
+endif::add-copy-button-to-config-props[]
+
+
+[.description]
+--
+The name of the proxy configuration to use, from the Quarkus proxy registry.
+
+If not set, the default proxy is used, if one is configured. Set to `none` to disable the proxy.
+
+
+ifdef::add-copy-button-to-env-var[]
+Environment variable: env_var_with_copy_button:+++QUARKUS_RESEND_PROXY_CONFIGURATION_NAME+++[]
+endif::add-copy-button-to-env-var[]
+ifndef::add-copy-button-to-env-var[]
+Environment variable: `+++QUARKUS_RESEND_PROXY_CONFIGURATION_NAME+++`
+endif::add-copy-button-to-env-var[]
+--
+|string
+|
+
 a| [[quarkus-resend_quarkus-resend-connect-timeout]] [.property-path]##link:#quarkus-resend_quarkus-resend-connect-timeout[`+++quarkus.resend.connect-timeout+++`]##
 ifdef::add-copy-button-to-config-props[]
 config_property_copy_button:+++quarkus.resend.connect-timeout+++[]
